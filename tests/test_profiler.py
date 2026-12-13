@@ -1,5 +1,13 @@
 import pytest
-from tabular_doctor.profiler import CSVProfileError, profile_csv
+
+from tabular_doctor.profiler import (
+    CSVProfileError,
+    OptionalDependencyError,
+    profile_csv,
+    profile_excel,
+    profile_file,
+    profile_parquet,
+)
 
 
 def test_missing_duplicates_and_constant(tmp_path):
@@ -57,3 +65,46 @@ def test_numeric_zero_and_one_are_not_inferred_as_boolean(tmp_path):
     path = tmp_path / "numeric.csv"
     path.write_text("flag\n0\n1\n", encoding="utf-8")
     assert profile_csv(path).column_profiles[0].inferred_type == "integer"
+
+
+def test_unsupported_extension(tmp_path):
+    path = tmp_path / "data.txt"
+    path.write_text("a\n1\n", encoding="utf-8")
+    with pytest.raises(CSVProfileError, match="Supported formats"):
+        profile_file(path)
+
+
+def test_excel_profile_and_sheet_selection(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    path = tmp_path / "workbook.xlsx"
+    workbook = openpyxl.Workbook()
+    first = workbook.active
+    first.title = "Customers"
+    first.append(["id", "city"])
+    first.append([1, "Kochi"])
+    first.append([2, None])
+    second = workbook.create_sheet("Orders")
+    second.append(["order_id", "total"])
+    second.append([10, 99.5])
+    workbook.save(path)
+
+    report = profile_excel(path, sheet="Customers")
+    assert report.rows == 2
+    assert report.columns == 2
+    assert report.column_profiles[0].inferred_type == "integer"
+    assert report.column_profiles[1].missing == 1
+    assert profile_file(path, sheet="Orders").column_profiles[1].inferred_type == "float"
+
+
+def test_parquet_profile(tmp_path):
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    path = tmp_path / "data.parquet"
+    table = pa.table({"id": [1, 2, 2], "name": ["A", None, "A"]})
+    pq.write_table(table, path)
+
+    report = profile_parquet(path)
+    assert report.rows == 3
+    assert report.duplicate_rows == 0
+    assert report.column_profiles[0].inferred_type == "integer"
+    assert report.column_profiles[1].missing == 1
