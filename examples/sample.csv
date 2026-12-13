@@ -1,0 +1,6 @@
+customer_id,age,city,source
+1001,24,Kochi,web
+1002,,Thrissur,web
+1003,31,Kochi,web
+1003,31,Kochi,web
+1004,28,,web

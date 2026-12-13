@@ -1,3 +1,2 @@
-"""Tabular Doctor: lightweight CSV data-quality checks."""
-
+"""Tabular Doctor CSV profiler."""
 __version__ = "0.1.0"

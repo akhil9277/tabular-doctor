@@ -3,11 +3,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .coverage
-htmlcov/
 .venv/
 venv/
 dist/
 build/
-.idea/
-.vscode/
-.DS_Store
