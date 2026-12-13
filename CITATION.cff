@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Tabular Doctor in your research, please cite this software."
+type: software
+title: "Tabular Doctor"
+abstract: "A lightweight Python CLI for profiling CSV, Excel, and Parquet files and detecting data-quality issues."
+authors:
+  - family-names: "P B"
+    given-names: "Akhil"
+repository-code: "https://github.com/akhil9277/tabular-doctor"
+license: MIT

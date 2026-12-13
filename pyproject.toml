@@ -5,14 +5,37 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tabular-doctor"
 version = "0.1.0"
-description = "A lightweight CLI for profiling CSV files and detecting data-quality issues."
+description = "A lightweight CLI for profiling tabular files and detecting data-quality issues."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["data-quality", "csv", "excel", "parquet", "data-profiling", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/akhil9277/tabular-doctor"
+Repository = "https://github.com/akhil9277/tabular-doctor"
+Issues = "https://github.com/akhil9277/tabular-doctor/issues"
+Changelog = "https://github.com/akhil9277/tabular-doctor/releases"
+
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+excel = ["openpyxl>=3.1"]
+parquet = ["pyarrow>=14"]
+all-formats = ["openpyxl>=3.1", "pyarrow>=14"]
+dev = ["pytest>=7.4", "openpyxl>=3.1", "pyarrow>=14"]
 
 [project.scripts]
 tabular-doctor = "tabular_doctor.cli:main"
