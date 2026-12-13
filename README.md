@@ -9,6 +9,7 @@ A lightweight Python command-line tool for checking CSV data quality.
 - Detect empty and whitespace-only cells.
 - Count duplicate data rows.
 - Identify constant columns.
+- Infer conservative column types (`integer`, `float`, `boolean`, `text`, or `empty`).
 - Detect rows with the wrong number of fields.
 - Export a JSON report.
 - Return a failing exit code when issues are found (useful in CI).
