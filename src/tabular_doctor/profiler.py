@@ -197,6 +197,8 @@ def profile_file(path: str | Path, *, encoding: str = "utf-8-sig",
     """Profile CSV, XLSX, or Parquet files based on their extension."""
     suffix = Path(path).suffix.lower()
     if suffix == ".csv":
+        if sheet is not None:
+            raise CSVProfileError("--sheet can only be used with .xlsx files.")
         return profile_csv(path, encoding=encoding)
     if suffix == ".xlsx":
         return profile_excel(path, sheet=sheet)
