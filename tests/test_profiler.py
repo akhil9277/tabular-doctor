@@ -108,3 +108,36 @@ def test_parquet_profile(tmp_path):
     assert report.duplicate_rows == 0
     assert report.column_profiles[0].inferred_type == "integer"
     assert report.column_profiles[1].missing == 1
+
+
+
+def test_cli_json_report_and_fail_on_issues(tmp_path):
+    import json
+
+    from tabular_doctor.cli import main
+
+    source = tmp_path / "issues.csv"
+    output = tmp_path / "report.json"
+    source.write_text("id,name\\n1,Alice\\n2,\\n", encoding="utf-8")
+
+    exit_code = main([
+        "profile", str(source), "--json", str(output), "--fail-on-issues"
+    ])
+
+    assert exit_code == 1
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["rows"] == 2
+    assert report["column_profiles"][1]["missing"] == 1
+
+
+def test_cli_returns_error_for_sheet_on_csv(tmp_path, capsys):
+    from tabular_doctor.cli import main
+
+    source = tmp_path / "data.csv"
+    source.write_text("id\\n1\\n", encoding="utf-8")
+
+    exit_code = main(["profile", str(source), "--sheet", "Sheet1"])
+
+    captured = capsys.readouterr()
+    assert exit_code == 2
+    assert "--sheet can only be used with .xlsx" in captured.err
