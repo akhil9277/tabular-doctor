@@ -118,7 +118,7 @@ def test_cli_json_report_and_fail_on_issues(tmp_path):
 
     source = tmp_path / "issues.csv"
     output = tmp_path / "report.json"
-    source.write_text("id,name\\n1,Alice\\n2,\\n", encoding="utf-8")
+    source.write_text("id,name\n1,Alice\n2,\n", encoding="utf-8")
 
     exit_code = main([
         "profile", str(source), "--json", str(output), "--fail-on-issues"
@@ -134,7 +134,7 @@ def test_cli_returns_error_for_sheet_on_csv(tmp_path, capsys):
     from tabular_doctor.cli import main
 
     source = tmp_path / "data.csv"
-    source.write_text("id\\n1\\n", encoding="utf-8")
+    source.write_text("id\n1\n", encoding="utf-8")
 
     exit_code = main(["profile", str(source), "--sheet", "Sheet1"])
 
