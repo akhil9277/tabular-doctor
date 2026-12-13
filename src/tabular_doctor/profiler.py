@@ -13,6 +13,7 @@ class ColumnProfile:
     missing: int
     unique: int
     constant: bool
+    inferred_type: str
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,33 @@ class ProfileReport:
 
 class CSVProfileError(ValueError):
     """Raised when a CSV cannot be profiled."""
+
+
+
+def _infer_type(values: list[str]) -> str:
+    """Infer a conservative, display-only type from non-empty CSV values."""
+    if not values:
+        return "empty"
+
+    lowered = {value.strip().lower() for value in values}
+    if lowered <= {"true", "false", "yes", "no", "1", "0"} and (
+        lowered & {"true", "false", "yes", "no"}
+    ):
+        return "boolean"
+
+    try:
+        for value in values:
+            int(value.strip())
+        return "integer"
+    except ValueError:
+        pass
+
+    try:
+        for value in values:
+            float(value.strip())
+        return "float"
+    except ValueError:
+        return "text"
 
 
 def profile_csv(path: str | Path, *, encoding: str = "utf-8-sig") -> ProfileReport:
@@ -91,6 +119,7 @@ def profile_csv(path: str | Path, *, encoding: str = "utf-8-sig") -> ProfileRepo
         present = [value for value in values if value.strip()]
         unique = len(set(present))
         profiles.append(ColumnProfile(name, len(values) - len(present),
-                                      unique, bool(present) and unique == 1))
+                                      unique, bool(present) and unique == 1,
+                                      _infer_type(present)))
     return ProfileReport(str(source), valid_rows, len(header), profiles,
                          duplicates, len(malformed), malformed)
