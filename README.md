@@ -63,7 +63,9 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security concerns should be reported privately using the process in [SECURITY.md](SECURITY.md).\n\nTabular Doctor performs transparent structural checks; it does not infer business rules or alter data.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security concerns should be reported privately using the process in [SECURITY.md](SECURITY.md).
+
+Tabular Doctor performs transparent structural checks; it does not infer business rules or alter data.
 
 ## License
 
