@@ -168,7 +168,7 @@ def profile_excel(path: str | Path, *, sheet: str | None = None) -> ProfileRepor
 
 
 def profile_parquet(path: str | Path) -> ProfileReport:
-    """Profile a Parquet file in record batches to limit memory use."""
+    """Profile a Parquet file by iterating through Arrow record batches."""
     source = Path(path)
     if not source.exists():
         raise FileNotFoundError(f"Input file not found: {source}")
