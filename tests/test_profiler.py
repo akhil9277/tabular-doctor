@@ -42,9 +42,9 @@ def test_missing_file(tmp_path):
 def test_infers_common_column_types(tmp_path):
     path = tmp_path / "types.csv"
     path.write_text(
-        "count,price,active,label,blank\\n"
-        "1,2.5,true,alpha,\\n"
-        "2,3.0,false,beta,\\n",
+        "count,price,active,label,blank\n"
+        "1,2.5,true,alpha,\n"
+        "2,3.0,false,beta,\n",
         encoding="utf-8",
     )
     report = profile_csv(path)
@@ -55,5 +55,5 @@ def test_infers_common_column_types(tmp_path):
 
 def test_numeric_zero_and_one_are_not_inferred_as_boolean(tmp_path):
     path = tmp_path / "numeric.csv"
-    path.write_text("flag\\n0\\n1\\n", encoding="utf-8")
+    path.write_text("flag\n0\n1\n", encoding="utf-8")
     assert profile_csv(path).column_profiles[0].inferred_type == "integer"
