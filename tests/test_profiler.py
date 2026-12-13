@@ -37,3 +37,23 @@ def test_empty_file(tmp_path):
 def test_missing_file(tmp_path):
     with pytest.raises(FileNotFoundError):
         profile_csv(tmp_path / "missing.csv")
+
+
+def test_infers_common_column_types(tmp_path):
+    path = tmp_path / "types.csv"
+    path.write_text(
+        "count,price,active,label,blank\\n"
+        "1,2.5,true,alpha,\\n"
+        "2,3.0,false,beta,\\n",
+        encoding="utf-8",
+    )
+    report = profile_csv(path)
+    assert [col.inferred_type for col in report.column_profiles] == [
+        "integer", "float", "boolean", "text", "empty"
+    ]
+
+
+def test_numeric_zero_and_one_are_not_inferred_as_boolean(tmp_path):
+    path = tmp_path / "numeric.csv"
+    path.write_text("flag\\n0\\n1\\n", encoding="utf-8")
+    assert profile_csv(path).column_profiles[0].inferred_type == "integer"
