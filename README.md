@@ -5,7 +5,6 @@ A lightweight Python command-line tool for checking data quality in CSV, Excel, 
 [![Tests](https://github.com/akhil9277/tabular-doctor/actions/workflows/tests.yml/badge.svg)](https://github.com/akhil9277/tabular-doctor/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![PyPI](https://img.shields.io/pypi/v/tabular-doctor)](https://pypi.org/project/tabular-doctor/)
 
 ## Features
 - Detect empty and whitespace-only cells.
@@ -19,23 +18,25 @@ A lightweight Python command-line tool for checking data quality in CSV, Excel, 
 - Return a failing exit code when issues are found (useful in CI).
 - Never modifies the source file.
 
-## Install
+## Install from source
 
-CSV support has no runtime dependencies:
-
-```bash
-python -m pip install -e .
-```
-
-Install optional readers only for the formats you need:
+Python 3.9+ is required. Clone the repository and install the package locally:
 
 ```bash
-python -m pip install -e ".[excel]"       # .xlsx
-python -m pip install -e ".[parquet]"     # .parquet
-python -m pip install -e ".[all-formats]" # both
+git clone https://github.com/akhil9277/tabular-doctor.git
+cd tabular-doctor
+python -m pip install .
 ```
 
-Python 3.9+ is required. Excel support uses `openpyxl`; Parquet support uses `pyarrow`.
+CSV support has no runtime dependencies. Install optional readers only for the formats you need:
+
+```bash
+python -m pip install ".[excel]"       # .xlsx
+python -m pip install ".[parquet]"     # .parquet
+python -m pip install ".[all-formats]" # both
+```
+
+Excel support uses `openpyxl`; Parquet support uses `pyarrow`. A published PyPI release is not available yet.
 
 ## Quick start
 
