@@ -5,14 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tabular-doctor"
 version = "0.1.0"
-description = "A lightweight CLI for profiling CSV files and detecting data-quality issues."
+description = "A lightweight CLI for profiling tabular files and detecting data-quality issues."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+excel = ["openpyxl>=3.1"]
+parquet = ["pyarrow>=14"]
+all-formats = ["openpyxl>=3.1", "pyarrow>=14"]
+dev = ["pytest>=7.4", "openpyxl>=3.1", "pyarrow>=14"]
 
 [project.scripts]
 tabular-doctor = "tabular_doctor.cli:main"
